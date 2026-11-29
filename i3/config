@@ -1,0 +1,257 @@
+# i3 config file (v4)
+# Please see https://i3wm.org/docs/userguide.html for a complete reference!
+
+#----- THEME -----#
+
+# DRACULA
+#
+# class                 border  bground text    indicator child_border
+# client.focused          #6272A4 #6272A4 #F8F8F2 #6272A4   #6272A4
+# client.focused_inactive #44475A #44475A #F8F8F2 #44475A   #44475A
+# client.unfocused        #282A36 #282A36 #BFBFBF #282A36   #282A36
+# client.urgent           #44475A #FF5555 #F8F8F2 #FF5555   #FF5555
+# client.placeholder      #282A36 #282A36 #F8F8F2 #282A36   #282A36
+#
+# client.background       #F8F8F2
+
+# GRUVBOX
+set $bg #282828
+set $red #cc241d
+set $green #98971a
+set $yellow #d79921
+set $blue #458588
+set $purple #b16286
+set $aqua #689d68
+set $gray #a89984
+set $darkgray #1d2021
+
+# green variant
+# class                 border|backgr|text|indicator|child_border
+client.focused          $green $green $darkgray $purple $darkgray
+client.focused_inactive $darkgray $darkgray $yellow $purple $darkgray
+client.unfocused        $darkgray $darkgray $yellow $purple $darkgray
+client.urgent           $red $red $white $red $red
+
+# blue variant
+# class                 border|backgr|text|indicator|child_border
+# client.focused          $blue $blue $darkgray $purple $darkgray
+# client.focused_inactive $darkgray $darkgray $yellow $purple $darkgray
+# client.unfocused        $darkgray $darkgray $yellow $purple $darkgray
+# client.urgent           $red $red $white $red $red
+
+# Font for window titles
+font pango: CommitMono Nerd Font 10
+
+#----- STARTUP -----#
+
+# Start .desktop files from /etc/xdg/autostart/ and ~/.config/autostart/
+# See what will launch with dex -a -d
+exec --no-startup-id dex --autostart --environment i3
+#  xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
+#  screen before suspend. Use loginctl lock-session to lock your screen.
+#  exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id udiskie &
+# start polybar
+exec_always --no-startup-id $HOME/.config/polybar/launch.sh
+# disable screensaver
+exec --no-startup-id xset s off -dpms
+
+# Toggle i3bar
+# bar {
+#  colors {
+#   background #282A36
+#   statusline #F8F8F2
+#   separator  #44475A
+#
+#   focused_workspace  #44475A #44475A #F8F8F2
+#   active_workspace   #282A36 #44475A #F8F8F2
+#   inactive_workspace #282A36 #282A36 #BFBFBF
+#   urgent_workspace   #FF5555 #FF5555 #F8F8F2
+#   binding_mode       #FF5555 #FF5555 #F8F8F2
+#  }
+#   set location of i3blocks scripts
+#   status_command SCRIPT_DIR=~/.config/i3blocks/scripts i3blocks
+#   tray_output primary
+# }
+
+#----- KEYMAPS -----#
+
+# Assign modifier
+set $mod Mod4
+
+# Volume control using WirePlumber (wpctl)
+bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id wpctl set-source-mute @DEFAULT_SOURCE@ toggle 
+# Volume control using PulseAudio (pactl)
+# bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% 
+# bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% 
+# bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle 
+# bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle 
+
+# Screen brightness control
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
+
+# terminal
+bindsym $mod+Return exec --no-startup-id kitty
+# explorer
+bindsym $mod+f exec --no-startup-id kitty ranger
+# vim
+bindsym $mod+v exec --no-startup-id kitty nvim
+# browser
+bindsym $mod+b exec --no-startup-id firefox
+# dmenu
+bindsym $mod+space exec --no-startup-id i3-dmenu-desktop --dmenu "dmenu -i -b -l 8 -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828' -fn 'Agave Nerd Font-14' -p '%'"
+
+# close
+bindsym $mod+q kill
+
+# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $mod+Shift+r restart
+
+# lock screen
+bindsym $mod+Shift+z exec i3lock -c 000000
+# bindsym $mod+Shift+l exec --no-startup-id ~/.local/bin/lock.sh
+
+# prompted system control
+mode "power: [p]oweroff, [r]eboot, [l]ogout" {
+    bindsym p exec systemctl poweroff, mode "default"
+    bindsym r exec systemctl reboot, mode "default"
+    bindsym l exit, mode "default"
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+  }
+bindsym $mod+Shift+x mode "power: [p]oweroff, [r]eboot, [l]ogout"
+
+# bindsym $mod+Shift+b exec systemctl reboot
+# bindsym $mod+Shift+p exec systemctl poweroff
+
+#----- WORKSPACES -----#
+
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# Assign workspaces to monitors
+workspace "1" output DP-4
+workspace "2" output HDMI-0
+workspace "3" output DP-4
+workspace "9" output DP-4
+
+# Assign programs to workspaces
+assign [class="kitty"] $ws1
+assign [class="Google-chrome"] $ws2
+assign [class="firefox"] $ws2
+assign [class="discord"] $ws2
+assign [class="Lutris"] $ws3
+assign [class="battle.net.exe"] $ws3
+assign [class="wowclassic.exe"] $ws9
+
+# switch to workspace
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+#----- WINDOWS -----#
+
+# change focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# fullscreen
+bindsym $mod+Shift+f fullscreen toggle
+
+# container mode
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# horizontal/vertical mode
+bindsym $mod+- split h
+bindsym $mod+= split v
+
+# tiling/floating mode
+bindsym $mod+Shift+space floating toggle
+
+# drag floating windows
+floating_modifier $mod
+
+# drag tiled windows
+tiling_drag modifier titlebar
+
+# resize mode
+mode "resize" {
+    # Pressing left will shrink the window’s width.
+    # Pressing right will grow the window’s width.
+    # Pressing up will shrink the window’s height.
+    # Pressing down will grow the window’s height.
+    bindsym h resize shrink width 10 px or 10 ppt
+    bindsym j resize grow height 10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym l resize grow width 10 px or 10 ppt
+
+    bindsym Left resize shrink width 10 px or 10 ppt
+    bindsym Down resize grow height 10 px or 10 ppt
+    bindsym Up resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# change focus between tiling / floating windows
+# bindsym $mod+space focus mode_toggle
+
+# focus the parent container
+# bindsym $mod+a focus parent
+
+# focus the child container
+# bindsym $mod+d focus child
+
