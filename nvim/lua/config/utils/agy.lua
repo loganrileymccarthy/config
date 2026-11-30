@@ -24,7 +24,7 @@ function M.toggle()
     -- Use your default shell in interactive mode (-i) so ~/.zshrc or ~/.bashrc is sourced
     local shell = vim.o.shell
     local cwd = vim.fn.shellescape(vim.fn.getcwd())
-    vim.cmd("terminal " .. shell .. " -ic " .. vim.fn.shellescape("cd " .. cwd .. " && agy"))
+    vim.cmd("terminal " .. shell .. " -ic " .. vim.fn.shellescape("cd " .. cwd .. " && ocv"))
     state.buf = vim.api.nvim_get_current_buf()
     vim.bo[state.buf].buflisted = false
   end

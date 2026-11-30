@@ -12,16 +12,16 @@ vim.keymap.set("n", "<C-j>", "<C-W>j", { desc = "Go to Lower Window", silent = t
 vim.keymap.set("n", "<C-h>", "<C-W>h", { desc = "Go to Left Window", silent = true })
 vim.keymap.set("n", "<C-l>", "<C-W>l", { desc = "Go to Right Window", silent = true })
 
--- Toggle Antigravity CLI
-local agy = require("config.utils.agy")
-vim.keymap.set({ "n", "t" }, "<leader>aa", agy.toggle, {
-  desc = "Toggle Antigravity CLI",
-  silent = true,
-})
-
 -- Switch N/T/H/D tool numbers
 local switch_tool = require("config.utils.switch_tool")
 vim.keymap.set("n", "<leader>zt", switch_tool.prompt, {
   desc = "Switch tool numbers",
   silent = true,
 })
+
+-- Toggle Antigravity CLI
+-- local agy = require("config.utils.agy")
+-- vim.keymap.set({ "n", "v", "t" }, "<leader>aa", agy.toggle, {
+--   desc = "Toggle Antigravity CLI",
+--   silent = true,
+-- })
