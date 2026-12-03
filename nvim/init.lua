@@ -6,7 +6,7 @@ require("config.commands")
 vim.filetype.add({
   extension = {
     nc = "gcode",
-    ncc = "gcode",
+    NC = "gcode",
     tap = "gcode",
     cnc = "gcode",
     gcode = "gcode",

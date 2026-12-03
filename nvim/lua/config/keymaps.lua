@@ -19,6 +19,12 @@ vim.keymap.set("n", "<leader>zt", switch_tool.prompt, {
   silent = true,
 })
 
+-- Wrap lines in parentheses
+vim.keymap.set("v", "<leader>(", [[:s/^\s*\zs.\+/(&)/<CR>:nohlsearch<CR>]], {
+  desc = "Wrap selected lines in parentheses",
+  silent = true,
+})
+
 -- Toggle Antigravity CLI
 -- local agy = require("config.utils.agy")
 -- vim.keymap.set({ "n", "v", "t" }, "<leader>aa", agy.toggle, {
