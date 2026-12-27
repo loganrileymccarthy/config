@@ -29,3 +29,6 @@ fi
 # get ranger/others to prefer nvim, even if ~/.bashrc wasn't loaded
 export EDITOR="nvim"
 export VISUAL="nvim"
+
+# opencode location
+export PATH="/home/logan/.opencode/bin:$PATH"
